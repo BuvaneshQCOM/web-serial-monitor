@@ -1,5 +1,5 @@
 {
-  "name": "danny",
+  "name": "web-serial-monitor",
   "version": "0.1.0",
   "description": "Browser-based serial/COM port monitor using the Web Serial API",
   "private": true,

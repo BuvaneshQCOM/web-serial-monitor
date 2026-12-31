@@ -1,8 +1,8 @@
-# danny — Web Serial Port Monitor
+# Web-Based Serial Monitor
 
 A browser-based serial/COM port monitor built on the [Web Serial API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API). Pick a port, set baud rate / data bits / stop bits / parity, and interact with the connected device through a direct PuTTY/MobaXterm-style terminal — all client-side, no backend, no install.
 
-**Live demo:** https://buvaneshqcom.github.io/danny/
+**Live demo:** https://buvaneshqcom.github.io/web-serial-monitor/
 
 ## Features
 
@@ -15,8 +15,8 @@ A browser-based serial/COM port monitor built on the [Web Serial API](https://de
 ## Running it locally
 
 ```
-git clone https://github.com/BuvaneshQCOM/danny.git
-cd danny
+git clone https://github.com/BuvaneshQCOM/web-serial-monitor.git
+cd web-serial-monitor
 npm install
 npm run dev
 ```
