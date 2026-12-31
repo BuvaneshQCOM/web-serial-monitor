@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Serial Monitor</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="unsupported-banner" class="banner hidden">
+    This browser doesn't support the Web Serial API. Please use Edge or Chrome, served over
+    <code>http://localhost</code> (not <code>file://</code>).
+  </div>
+
+  <div class="app">
+    <aside class="controls">
+      <section class="control-group">
+        <h2>Port</h2>
+        <button id="select-port-btn">Select Port</button>
+        <div id="port-info" class="port-info">No port selected</div>
+      </section>
+
+      <section class="control-group">
+        <h2>Settings</h2>
+        <label for="baud-rate">Baud rate</label>
+        <select id="baud-rate">
+          <option value="300">300</option>
+          <option value="1200">1200</option>
+          <option value="2400">2400</option>
+          <option value="4800">4800</option>
+          <option value="9600" selected>9600</option>
+          <option value="19200">19200</option>
+          <option value="38400">38400</option>
+          <option value="57600">57600</option>
+          <option value="115200">115200</option>
+          <option value="custom">Custom...</option>
+        </select>
+        <input type="number" id="baud-rate-custom" class="hidden" placeholder="Baud rate" min="1" />
+
+        <details class="advanced-settings">
+          <summary>Advanced</summary>
+          <label for="data-bits">Data bits</label>
+          <select id="data-bits">
+            <option value="8" selected>8</option>
+            <option value="7">7</option>
+          </select>
+
+          <label for="stop-bits">Stop bits</label>
+          <select id="stop-bits">
+            <option value="1" selected>1</option>
+            <option value="2">2</option>
+          </select>
+
+          <label for="parity">Parity</label>
+          <select id="parity">
+            <option value="none" selected>None</option>
+            <option value="even">Even</option>
+            <option value="odd">Odd</option>
+          </select>
+        </details>
+
+        <button id="connect-btn" disabled>Connect</button>
+      </section>
+
+      <section class="control-group">
+        <h2>Log</h2>
+        <button id="clear-btn">Clear</button>
+        <button id="download-btn">Download Log</button>
+      </section>
+    </aside>
+
+    <main class="terminal-pane">
+      <pre id="terminal" tabindex="0"></pre>
+      <div class="terminal-footer">
+        <span id="terminal-hint" class="terminal-hint">Click here and start typing to send data to the device.</span>
+        <label class="inline-check">
+          <input type="checkbox" id="local-echo" checked />
+          Local echo
+        </label>
+        <select id="line-ending">
+          <option value="none">No line ending</option>
+          <option value="lf" selected>New line (\n)</option>
+          <option value="cr">Carriage return (\r)</option>
+          <option value="crlf">Both (\r\n)</option>
+        </select>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
